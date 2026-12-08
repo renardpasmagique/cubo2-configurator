@@ -960,7 +960,7 @@ export class Cubo4UI {
 
     const quoteForm = this.root.querySelector<HTMLFormElement>('#quote-contact-form');
     if (quoteForm) {
-      quoteForm.addEventListener('submit', (e) => {
+      quoteForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         this.customerForm = {
           name: (this.root.querySelector<HTMLInputElement>('#quote-name')?.value || '').trim(),
@@ -970,22 +970,50 @@ export class Cubo4UI {
           location: (this.root.querySelector<HTMLInputElement>('#quote-location')?.value || '').trim(),
           message: (this.root.querySelector<HTMLTextAreaElement>('#quote-msg')?.value || '').trim(),
         };
-        this.quoteStatus = { type: 'sending', message: 'Envoi en cours…' };
-        this.render();
 
+        const win = window as unknown as {
+          SF3D_QUOTE_URL?: string;
+          SF3D_CSRF_TOKEN?: string;
+          SF3D_ID_PRODUCT?: number;
+        };
         const payload = {
-          type: 'CUBO2_QUOTE_SUBMIT',
-          product: 'CUBO 4',
+          token: win.SF3D_CSRF_TOKEN || '',
+          id_product: win.SF3D_ID_PRODUCT || 11,
+          customer: { ...this.customerForm },
           config: this.config,
           summary: this.buildPlainSummary(),
-          totalPrice: calculateCubo4Price(this.config),
           screenshot: this.quoteScreenshot,
-          customer: this.customerForm,
         };
-        window.postMessage(payload, '*');
-        if (window.parent !== window) {
-          window.parent.postMessage(payload, '*');
+
+        this.quoteStatus = { type: 'sending', message: 'Envoi de votre demande de devis en cours…' };
+        this.render();
+
+        const quoteUrl = win.SF3D_QUOTE_URL || 'https://www.5426.fr/module/sf3dperso/quote';
+        try {
+          const res = await fetch(quoteUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (res.ok && data && data.ok) {
+            this.quoteStatus = {
+              type: 'success',
+              message: 'Votre demande de devis a bien été envoyée à 5426 Studio ! Nous vous recontacterons très rapidement.',
+            };
+          } else {
+            this.quoteStatus = {
+              type: 'error',
+              message: (data && data.error) || "Une erreur est survenue lors de l'envoi du devis.",
+            };
+          }
+        } catch {
+          this.quoteStatus = {
+            type: 'error',
+            message: "Impossible de joindre le serveur de devis. Veuillez réessayer.",
+          };
         }
+        this.render();
       });
     }
   }
