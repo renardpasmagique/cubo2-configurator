@@ -470,8 +470,8 @@ def main():
     hoval.apply_translation([-cxov, 0.410 - bov[0, 1], 0.133 - bov[1, 2]])
     scene.add_geometry(hoval, node_name="horn_oval", geom_name="horn_oval")
 
-    # 7. Compression driver behind oval horn
-    drv_oval = build_compression_driver(z_pos=hoval.bounds[0, 2] - 0.025, y_pos=0.410 + 0.088)
+    # 7. Compression driver behind oval horn (aligned dead-center with throat Y=0.510m)
+    drv_oval = build_compression_driver(z_pos=hoval.bounds[0, 2] - 0.025, y_pos=0.410 + 0.100)
     scene.add_geometry(drv_oval["body"], node_name="driver_oval", geom_name="driver_oval")
     scene.add_geometry(drv_oval["metal"], node_name="driver_oval_metal", geom_name="driver_oval_metal")
 
