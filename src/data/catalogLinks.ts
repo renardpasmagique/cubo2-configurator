@@ -14,7 +14,7 @@ export const CATALOG_PRODUCTS: CatalogProductLink[] = [
     id: 8,
     title: 'CUBO 2',
     subtitle: 'Enceinte 2 voies sur mesure • 15" + Pavillon 3D',
-    price: '1 650,00 € / paire',
+    price: '1 800,00 € / paire',
     url: 'https://www.5426.fr/8-cubo-2.html',
   },
   {
