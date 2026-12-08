@@ -103,11 +103,11 @@ export interface MountOption {
 
 export const SHOW_PRICING = true;
 
-export const BASE_PRICE = 1650;
+export const BASE_PRICE = 1800;
 
 export const CUBO2_PRICING_MATRIX = {
   product: 'CUBO 2',
-  basePrice: 1650,
+  basePrice: 1800,
   currency: 'EUR',
   unit: 'la paire (TTC)',
   pricingMatrix: {
