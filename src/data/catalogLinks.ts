@@ -1,6 +1,31 @@
 export const INSTAGRAM_URL = 'https://www.instagram.com/5426_studio/';
 export const PORTFOLIO_URL = 'https://liampiecourt.fr';
 
+export const HORN_DATASHEETS: Record<'2x5' | '3x4' | 'oval', { label: string; fr: string; en: string }> = {
+  '2x5': {
+    label: 'Multicell Horn 2×5',
+    fr: 'docs/Pavillon_Multicell_2x5_Fiche_Technique_FR.pdf',
+    en: 'docs/Multicell_2x5_Horn_Datasheet_EN.pdf',
+  },
+  '3x4': {
+    label: 'Multicell Horn 3×4',
+    fr: 'docs/Pavillon_Multicell_3x4_Fiche_Technique_FR.pdf',
+    en: 'docs/Multicell_3x4_Horn_Datasheet_EN.pdf',
+  },
+  oval: {
+    label: 'Pavillon Elliptique (Oval)',
+    fr: 'docs/Pavillon_Ovale_Fiche_Technique_FR.pdf',
+    en: 'docs/Oval_Horn_Datasheet_EN.pdf',
+  },
+};
+
+export function getHornDatasheetUrl(relPath: string): string {
+  const base =
+    (typeof window !== 'undefined' && (window as unknown as { SF3D_ASSETS_BASE?: string }).SF3D_ASSETS_BASE) ||
+    'https://renardpasmagique.github.io/cubo2-configurator/';
+  return `${base.replace(/\/?$/, '/')}${relPath}`;
+}
+
 export interface CatalogProductLink {
   id: number;
   title: string;
