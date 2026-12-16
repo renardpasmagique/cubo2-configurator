@@ -16,6 +16,7 @@ import {
   PETG_COLORS,
   PLAQUE_TEXT_COLORS,
 } from '../config/cubo4Config';
+import { getHornDatasheetUrl, HORN_DATASHEETS } from '../data/catalogLinks';
 
 export interface Cubo4UIHandlers {
   onConfigChange: (config: Cubo4Config) => void;
@@ -490,6 +491,11 @@ export class Cubo4UI {
               <strong>CUBO 4</strong> est une enceinte 2 voies compacte de <strong>200 W RMS sous 8 Ω</strong>. Elle associe un
               haut-parleur grave-médium de 6,5&quot; en charge bass-reflex et le <strong>pavillon elliptique</strong> imprimé en
               3D PETG avec moteur à compression 1&quot;.
+            </p>
+            <p style="margin:8px 0 12px;">
+              <strong>Fiche technique du pavillon elliptique :</strong>
+              <a href="${getHornDatasheetUrl(HORN_DATASHEETS.oval.fr)}" target="_blank" rel="noopener noreferrer" download>Télécharger PDF (FR) ↓</a> ·
+              <a href="${getHornDatasheetUrl(HORN_DATASHEETS.oval.en)}" target="_blank" rel="noopener noreferrer" download>Download PDF (EN) ↓</a>
             </p>
             <h3>Filtre passif : carte CROSS 2</h3>
             <p>

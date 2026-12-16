@@ -17,7 +17,7 @@ import {
   SHOW_PRICING,
   WOOD_PLATE_PRICE,
 } from '../config/pricing';
-import { renderSimilarProductsModal } from '../data/catalogLinks';
+import { getHornDatasheetUrl, HORN_DATASHEETS, renderSimilarProductsModal } from '../data/catalogLinks';
 import { CameraPreset } from '../scene/Cubo2Viewer';
 
 export interface UIHandlers {
@@ -541,9 +541,9 @@ export class ConfiguratorUI {
               pavillon imprimé en 3D sur mesure :
             </p>
             <ul>
-              <li><strong>5426 Multicell Horn 2×5</strong> : privilégie une dispersion horizontale très large (100° H × 45° V).</li>
-              <li><strong>5426 Multicell Horn 3×4</strong> : offre une plus grande ouverture verticale avec un angle plus resserré en largeur (85° H × 65° V).</li>
-              <li><strong>Pavillon Acoustique Elliptique 5426 Studio</strong> : profil elliptique compact à transition fluide (90° H × 55° V).</li>
+              <li><strong>5426 Multicell Horn 2×5</strong> : dispersion 100° H × 45° V — <a href="${getHornDatasheetUrl(HORN_DATASHEETS['2x5'].fr)}" target="_blank" rel="noopener noreferrer" download>PDF FR ↓</a> · <a href="${getHornDatasheetUrl(HORN_DATASHEETS['2x5'].en)}" target="_blank" rel="noopener noreferrer" download>PDF EN ↓</a></li>
+              <li><strong>5426 Multicell Horn 3×4</strong> : dispersion 85° H × 65° V — <a href="${getHornDatasheetUrl(HORN_DATASHEETS['3x4'].fr)}" target="_blank" rel="noopener noreferrer" download>PDF FR ↓</a> · <a href="${getHornDatasheetUrl(HORN_DATASHEETS['3x4'].en)}" target="_blank" rel="noopener noreferrer" download>PDF EN ↓</a></li>
+              <li><strong>Pavillon Acoustique Elliptique 5426 Studio</strong> : profil elliptique 90° H × 55° V — <a href="${getHornDatasheetUrl(HORN_DATASHEETS.oval.fr)}" target="_blank" rel="noopener noreferrer" download>PDF FR ↓</a> · <a href="${getHornDatasheetUrl(HORN_DATASHEETS.oval.en)}" target="_blank" rel="noopener noreferrer" download>PDF EN ↓</a></li>
             </ul>
 
             <h3>Filtre passif : CROSS 2 (5426 Studio)</h3>

@@ -1,5 +1,5 @@
 import { HornType, PETG_COLORS } from '../config/pricing';
-import { renderSimilarProductsModal } from '../data/catalogLinks';
+import { getHornDatasheetUrl, HORN_DATASHEETS, renderSimilarProductsModal } from '../data/catalogLinks';
 import { CameraPreset } from '../scene/Cubo2Viewer';
 
 export type HornPurchaseFormat = 'digital' | 'printed';
@@ -423,7 +423,8 @@ export class FileProductUI {
           </div>
         `;
 
-      case 2:
+      case 2: {
+        const ds = HORN_DATASHEETS[this.spec.hornType];
         return `
           <p class="hint-text" style="color:var(--text);font-size:13px;margin-top:6px">${this.spec.lead}</p>
           <dl class="horn-spec-list" style="margin-top:6px">
@@ -434,7 +435,15 @@ export class FileProductUI {
             <dt>Dimensions hors-tout</dt><dd>${this.spec.dimensions}</dd>
             <dt>Applications</dt><dd>${this.spec.usage}</dd>
           </dl>
+          <div class="control-group" style="margin-top:10px">
+            <label class="control-label">Fiches techniques PDF</label>
+            <div class="segmented-2">
+              <a class="seg-btn" style="text-align:center;text-decoration:none" href="${getHornDatasheetUrl(ds.fr)}" target="_blank" rel="noopener noreferrer" download>Télécharger PDF (FR) ↓</a>
+              <a class="seg-btn" style="text-align:center;text-decoration:none" href="${getHornDatasheetUrl(ds.en)}" target="_blank" rel="noopener noreferrer" download>Download PDF (EN) ↓</a>
+            </div>
+          </div>
         `;
+      }
 
       case 3:
         if (this.format === 'printed' && this.spec.printedSpecs.length > 0) {
